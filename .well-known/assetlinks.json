@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "br.com.atalaiasystem.app",
+        "sha256_cert_fingerprints": ["41:F0:97:29:62:32:A0:2C:75:5C:25:B1:BC:7F:6F:A8:05:96:7B:CF:AF:D6:52:C6:ED:B7:95:DA:E0:55:27:04"]
+      }
+    }]
