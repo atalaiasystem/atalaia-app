@@ -214,7 +214,7 @@ window.atalaiaIdioma=()=>L;window.atalaiaTr=tr;document.body?ini():document.addE
 const CONFIG={
   url:"https://ipwleoawvxmzvofcccjn.supabase.co",
   anonKey:"sb_publishable_Y0vnKk8p0mRjOjOgKmOMFQ_kTNr4a-u",
-  versao:"0.3.52",
+  versao:"0.3.53",
   // Captcha (Cloudflare Turnstile): cole aqui só a CHAVE DO SITE (Site Key, pública).
   // A chave secreta (Secret Key) vai direto no Supabase, nunca aqui.
   turnstileSiteKey:"0x4AAAAAAGMIUUFreGPjKUGi"
@@ -975,7 +975,7 @@ async function carregarMan(){if(!temMan())return;const c=E.v.contratante_id;[E.c
 const meusChs=()=>(E.chs||[]).filter(c=>souAdm()||!E.v.estabelecimento_id||c.estabelecimento_id==E.v.estabelecimento_id);
 
 /* ---- navegação interna ---- */
-function irMan(t,id){if(t!=E.mt)(E.mtPilha=E.mtPilha||[]).push(E.mt||"home");E.mtPrev=E.mt;E.mt=t;if(id!==undefined)E.chSel=id;E.mf=E.mf||{};abrirNivel();render();scrollTo(0,0);if(t=="item")carregarItem()}
+function irMan(t,id){if(t=="servico"&&E.mt!="servico")E.svIni=new Date().toISOString();if(t!=E.mt)(E.mtPilha=E.mtPilha||[]).push(E.mt||"home");E.mtPrev=E.mt;E.mt=t;if(id!==undefined)E.chSel=id;E.mf=E.mf||{};abrirNivel();render();scrollTo(0,0);if(t=="item")carregarItem()}
 function bigBtn(ic,t,s,act,tag){return `<button class="big" ${act?`onclick="${act}"`:"disabled"}><span class="ico">${ic}</span><span class="tx"><b>${t}</b><span>${s}</span></span>${tag?`<span class="tagp">${tag}</span>`:""}</button>`}
 function abaMan(){if(!temMan())return `<h1>Manutenção</h1><div class="msg info">Chamados e manutenção estão nos planos pagos.</div>`;
   const t=E.mt||"home";return t=="lista"?manLista():t=="item"?manItem():t=="nahora"?manNaHora():t=="ajuda"?manAjuda():t=="qr"?manQR():t=="amb"?manAmb():t=="bem"?manBem():t=="novoch"?manNovoCh():t=="prog"?manProg():t=="servico"?manServico():t=="anexo"?manAnexo():t=="troca"?manTroca():t=="trocas"?manTrocas():t=="aud"?manAud():t=="resp"?manResp():t=="etqamb"?manEtqAmb():(E.mtPilha=[],manHome())}
@@ -1261,7 +1261,7 @@ function realMan4(){const chk=({data,error})=>{if(error)throw new Error(traduz(e
   async agendaMan(c,u,dias){return chk(await sb.rpc("agenda_manutencao",{p_c:c,p_unidade:u||null,p_dias:dias||365}))},
   async progBem(bem){try{return chk(await sb.from("servicos_programados").select("*").eq("bem_id",bem).is("excluido_em",null).order("proxima"))}catch(e){return []}},
   async realizadosBem(bem){try{return chk(await sb.from("servicos_realizados").select("*").eq("bem_id",bem).order("realizado_em",{ascending:false}).limit(100))}catch(e){return []}},
-  async addRealizado(d){let r=await sb.from("servicos_realizados").insert(d).select().single();if(r.error&&d.fotos&&/fotos/i.test(r.error.message||"")){const {fotos,...d2}=d;r=await sb.from("servicos_realizados").insert(d2).select().single();if(!r.error)toast("Serviço salvo SEM as fotos: falta rodar o SQL 59.")}return chk(r)},
+  async addRealizado(d){let r=await sb.from("servicos_realizados").insert(d).select().single();if(r.error&&"iniciado_em" in d&&/iniciado_em/i.test(r.error.message||"")){delete d.iniciado_em;r=await sb.from("servicos_realizados").insert(d).select().single()}if(r.error&&d.fotos&&/fotos/i.test(r.error.message||"")){const {fotos,...d2}=d;r=await sb.from("servicos_realizados").insert(d2).select().single();if(!r.error)toast("Serviço salvo SEM as fotos: falta rodar o SQL 59.")}return chk(r)},
     async carimboServ(b){return chk(await sb.rpc("carimbo_servico",{p_bem:b}))},async addProg(d){return chk(await sb.from("servicos_programados").insert(d).select().single())},
     async checklists(){return chk(await sb.from("checklist_modelos").select("*").eq("ativo",true).order("tipo_equipamento").limit(1000))},async analisadores(c){return chk(await sb.from("analisadores").select("*").eq("contratante_id",c).eq("ativo",true).order("nome").limit(1000))},async pecasEst(c){return chk(await sb.from("pecas").select("*").eq("contratante_id",c).eq("ativo",true).order("nome").limit(1000))},
     async movimentar(p,t,q,cu,ch,b,doc,obs){return chk(await sb.rpc("movimentar_estoque",{p_peca:p,p_tipo:t,p_qtd:q,p_custo:cu??null,p_chamado:ch||null,p_bem:b||null,p_documento:doc||null,p_obs:obs||null}))},async subirFotoServ(c,b,blob,etapa){const p=`${c}/servicos/${b}/${etapa}_${crypto.randomUUID()}.jpg`;chk(await sb.storage.from("fotos-bens").upload(p,blob,{contentType:"image/jpeg"}));return p},
@@ -1425,11 +1425,11 @@ async function salvarServico(){guardarSv();const b=(E.bens||[]).find(x=>x.id==E.
   if(ck&&ck.some(x=>x.r=="nok")&&f.r=="aprovado"&&!E.svConfNok){E.svConfNok=1;toast("Há itens “Não OK” e o resultado está “Aprovado”. Confira o resultado e toque em Salvar de novo para confirmar.");return}E.svConfNok=0;
   if(ins.some(x=>x.validade&&x.validade<f.d)&&!E.svConfIns){E.svConfIns=1;toast("Um instrumento escolhido estava com a calibração VENCIDA na data do serviço. Toque em Salvar de novo para registrar assim mesmo.");return}E.svConfIns=0;
   try{let laudo=null;if(E.svArq)laudo=await DB.arquivo(E.v.contratante_id,E.svArq.blob,E.svArq.nome);
-    const r=await DB.addRealizado({...(ck?{checklist_id:C.id,checklist:ck}:{}),...(pcs.length?{pecas:pcs.map(x=>({peca_id:x.peca_id||null,nome:x.nome,qtd:x.qtd,un:x.un||"un",origem:x.origem}))}:{}),...(ins.length?{instrumentos:ins}:{}),contratante_id:E.v.contratante_id,estabelecimento_id:b.estabelecimento_id||E.v.estabelecimento_id||null,bem_id:b.id,programado_id:p&&p.tipo==E.svTipo?p.id:null,tipo:E.svTipo,realizado_em:f.d,resultado:f.r,empresa_id:f.e||null,custo:f.c===""||f.c==null?null:Number(f.c),laudo_path:laudo,observacao:(f.o||"").trim()||null,...((f.x||"").trim()?{servico_executado:f.x.trim()}:{}),...((E.svFotos||[]).length?{fotos:E.svFotos.map(({url,...x})=>x)}:{})});
+    const r=await DB.addRealizado({...(ck?{checklist_id:C.id,checklist:ck}:{}),...(pcs.length?{pecas:pcs.map(x=>({peca_id:x.peca_id||null,nome:x.nome,qtd:x.qtd,un:x.un||"un",origem:x.origem}))}:{}),...(ins.length?{instrumentos:ins}:{}),...(E.svIni?{iniciado_em:E.svIni}:{}),contratante_id:E.v.contratante_id,estabelecimento_id:b.estabelecimento_id||E.v.estabelecimento_id||null,bem_id:b.id,programado_id:p&&p.tipo==E.svTipo?p.id:null,tipo:E.svTipo,realizado_em:f.d,resultado:f.r,empresa_id:f.e||null,custo:f.c===""||f.c==null?null:Number(f.c),laudo_path:laudo,observacao:(f.o||"").trim()||null,...((f.x||"").trim()?{servico_executado:f.x.trim()}:{}),...((E.svFotos||[]).length?{fotos:E.svFotos.map(({url,...x})=>x)}:{})});
     if(laudo)try{await DB.addDoc({contratante_id:E.v.contratante_id,estabelecimento_id:b.estabelecimento_id||E.v.estabelecimento_id||null,bem_id:b.id,servico_id:r.id,empresa_id:f.e||null,tipo:E.svTipo=="calibracao"?"laudo":"laudo",nome:`Laudo · ${TIPO_SV[E.svTipo]} de ${dBR(f.d)}`,path:laudo})}catch(e){}
     for(const x of pcs.filter(x=>x.origem=="estoque"&&x.peca_id)){try{await DB.movimentar(x.peca_id,"saida",x.qtd,null,null,b.id,"Serviço "+(TIPO_SV[E.svTipo]||E.svTipo),"Peça usada no serviço")}catch(e){toast("Serviço registrado, mas a baixa no estoque falhou: "+e.message)}}
     if(pcs.some(x=>x.origem=="estoque"))E.svL=null;
-    const rep=f.r=="reprovado",nok=ck&&ck.some(x=>x.r=="nok");E.svArq=null;E.svForm=null;E.svFotos=[];E.svCk=null;E.svPc=[];E.svIn=[];E.svBem=null;E.svP=null;E.fic=null;E.agenda=null;toast(rep?"Serviço salvo como reprovado. Abra um chamado para o conserto.":nok?"Serviço registrado. Itens “Não OK”: o sistema abriu a corretiva no seu nome.":"Serviço registrado na ficha do bem.");
+    const rep=f.r=="reprovado",nok=ck&&ck.some(x=>x.r=="nok");E.svArq=null;E.svForm=null;E.svFotos=[];E.svCk=null;E.svPc=[];E.svIn=[];E.svBem=null;E.svP=null;E.fic=null;E.agenda=null;E.svIni=null;toast(rep?"Serviço salvo como reprovado. Abra um chamado para o conserto.":nok?"Serviço registrado. Itens “Não OK”: o sistema abriu a corretiva no seu nome.":"Serviço registrado na ficha do bem.");
     if(rep){E.ncA=b.ambiente_id;E.ncB=b.id;E.ncTxt=`${TIPO_SV[E.svTipo]} reprovada em ${dBR(f.d)}. `;E.mt="novoch"}else{E.mt="bem"}render();scrollTo(0,0)}catch(e){toast(e.message)}}
 
 /* ---- ficha de vida do bem ---- */
