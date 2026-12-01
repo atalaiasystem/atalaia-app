@@ -1,0 +1,80 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://ipwleoawvxmzvofcccjn.supabase.co; object-src 'none'; base-uri 'none'; form-action 'self'">
+<title>Verificar documento · Atalaia System</title><meta name="description" content="Confira se um documento foi emitido pelo Atalaia System e se o arquivo não foi alterado.">
+<link rel="icon" href="/icones/icone-192.png"><style>
+:root{--bg:#F6F7F9;--card:#fff;--ink:#111827;--mut:#4B5563;--line:#E5E7EB;--acc:#1F4E79;--ok:#1F7A4D;--okbg:#E8F5EE;--er:#B42318;--erbg:#FDECEA;--av:#8A5A00;--avbg:#FFF5E0}
+@media (prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d1f23;--ink:#eef1f4;--mut:#a7b0bc;--line:#2c3138;--acc:#7FB0DA;--ok:#6fd39d;--okbg:#16281f;--er:#ff8a80;--erbg:#2e1a19;--av:#f0c060;--avbg:#2b2416}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:640px;margin:0 auto;padding:24px 16px 48px}header{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+header img{width:44px;height:44px;border-radius:10px}header b{font-size:18px}header span{display:block;color:var(--mut);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:14px}
+h1{font-size:23px;margin:0 0 6px}h2{font-size:17px;margin:0 0 8px}.mut{color:var(--mut);font-size:14px}
+label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}input[type=text]{flex:1 1 220px;min-width:0;width:100%;font:600 18px/1.2 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+button,.arq{font:600 16px system-ui,sans-serif;padding:12px 18px;border-radius:10px;border:0;background:var(--acc);color:#fff;cursor:pointer}
+@media (prefers-color-scheme:dark){button,.arq{color:#0b1520}}
+.arq{display:inline-block;background:transparent;color:var(--acc);border:1px solid var(--acc)}input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+.res{border-radius:12px;padding:14px 16px;margin-top:14px}.ok{background:var(--okbg);color:var(--ok)}.er{background:var(--erbg);color:var(--er)}.av{background:var(--avbg);color:var(--av)}
+.res b{display:block;font-size:17px;margin-bottom:4px}dl{display:grid;grid-template-columns:minmax(110px,38%) minmax(0,1fr);gap:4px 14px;margin:10px 0 0;color:var(--ink)}@media (max-width:520px){dl{grid-template-columns:1fr;gap:0}dd{margin-bottom:8px}}dt{color:var(--mut);font-size:14px}dd{margin:0;font-weight:600;word-break:break-word}
+.hash{font:12px ui-monospace,Consolas,monospace;word-break:break-all;color:var(--mut)}a{color:var(--acc)}
+.idi{margin-left:auto;display:flex;gap:4px}.idi a{font-size:13px;text-decoration:none;padding:3px 7px;border-radius:6px;border:1px solid var(--line);color:var(--mut)}.idi a[aria-current]{color:var(--ink);font-weight:700}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+</style></head><body><main>
+<header><img src="/icones/icone-192.png" alt=""><div><b>Atalaia System</b><span data-t="sub">Patrimônio e Manutenção</span></div>
+<nav class="idi" aria-label="Idioma"><a href="?lang=pt" data-l="pt">PT</a><a href="?lang=es" data-l="es">ES</a><a href="?lang=en" data-l="en">EN</a></nav></header>
+
+<div class="card"><h1 data-t="tit">Verificar documento</h1>
+<p class="mut" data-t="intro">Confira se um PDF foi emitido pelo Atalaia System. O código de verificação fica no rodapé de cada página e na folha de verificação, no fim do documento.</p>
+<form id="f"><label for="c" data-t="lab">Código de verificação</label>
+<div class="row"><input id="c" type="text" inputmode="text" autocomplete="off" spellcheck="false" maxlength="14" placeholder="XXXX-XXXX-XXXX" aria-describedby="r"><button type="submit" data-t="bt">Verificar</button></div></form>
+<div id="r" role="status" aria-live="polite"></div></div>
+
+<div class="card" id="cArq" hidden><h2 data-t="arqT">O arquivo é o mesmo que foi emitido?</h2>
+<p class="mut" data-t="arqP">Escolha o PDF que você recebeu. A comparação é feita aqui no seu navegador; o arquivo não é enviado a ninguém.</p>
+<label class="arq" for="a"><span data-t="arqB">Escolher o PDF</span><input id="a" type="file" accept="application/pdf,.pdf"></label>
+<div id="ra" role="status" aria-live="polite"></div></div>
+
+<div class="card"><h2 data-t="comoT">Sobre a validade</h2>
+<p class="mut" data-t="como1">Os registros do Atalaia System guardam o autor e o horário do servidor, que não pode ser alterado pelo usuário. A impressão digital (SHA-256) do arquivo é guardada no momento da emissão.</p>
+<p class="mut" data-t="como2">Se o PDF foi assinado depois com certificado digital ICP-Brasil, a impressão digital muda. Nesse caso confira pelo código e valide a assinatura em <a href="https://validar.iti.gov.br" rel="noopener">validar.iti.gov.br</a>.</p>
+<p class="mut"><a href="/termos/" data-t="termos">Termos de uso (item 12)</a></p></div>
+</main>
+<script>
+(function(){
+const U="https://ipwleoawvxmzvofcccjn.supabase.co/rest/v1/rpc/verificar_documento",K="sb_publishable_Y0vnKk8p0mRjOjOgKmOMFQ_kTNr4a-u";
+const TX={
+pt:{},
+es:{sub:"Patrimonio y Mantenimiento",tit:"Verificar documento",intro:"Verifique si un PDF fue emitido por Atalaia System. El código de verificación está en el pie de cada página y en la hoja de verificación, al final del documento.",lab:"Código de verificación",bt:"Verificar",arqT:"¿El archivo es el mismo que fue emitido?",arqP:"Elija el PDF que recibió. La comparación se hace aquí en su navegador; el archivo no se envía a nadie.",arqB:"Elegir el PDF",comoT:"Sobre la validez",como1:"Los registros de Atalaia System guardan el autor y la hora del servidor, que el usuario no puede alterar. La huella digital (SHA-256) del archivo se guarda en el momento de la emisión.",como2:"Si el PDF fue firmado después con certificado digital ICP-Brasil, la huella digital cambia. En ese caso verifique por el código y valide la firma en <a href=\"https://validar.iti.gov.br\" rel=\"noopener\">validar.iti.gov.br</a>.",termos:"Términos de uso (ítem 12)",
+ okT:"Documento auténtico",okP:"Este código fue emitido por Atalaia System.",dTit:"Documento",dEmp:"Empresa",dEm:"Emitido el",dPor:"Emitido por",dPag:"Páginas (con la hoja de verificación)",dHash:"Huella digital (SHA-256)",nT:"Código no encontrado",nP:"No hay ningún documento con este código. Revise si lo escribió correctamente (12 letras y números).",fmt:"Escriba el código completo: 12 letras y números, por ejemplo K7QM-3TZA-9WXE.",erT:"No fue posible verificar ahora",erP:"Revise su conexión e intente de nuevo.",igT:"El archivo es idéntico al emitido",igP:"La huella digital del PDF elegido es igual a la registrada en la emisión.",difT:"El archivo es diferente del emitido",difP:"El PDF elegido no es exactamente el que se emitió. Puede haber sido modificado o firmado después con certificado digital. Para un documento firmado, confirme la firma en validar.iti.gov.br.",lendo:"Leyendo el archivo…",buscando:"Consultando…"},
+en:{sub:"Assets and Maintenance",tit:"Verify a document",intro:"Check whether a PDF was issued by Atalaia System. The verification code is in the footer of every page and on the verification sheet at the end of the document.",lab:"Verification code",bt:"Verify",arqT:"Is the file the same one that was issued?",arqP:"Choose the PDF you received. The comparison runs here in your browser; the file is not sent to anyone.",arqB:"Choose the PDF",comoT:"About validity",como1:"Atalaia System records keep the author and the server time, which the user cannot change. The file fingerprint (SHA-256) is stored when the document is issued.",como2:"If the PDF was later signed with an ICP-Brasil digital certificate, the fingerprint changes. In that case verify by the code and validate the signature at <a href=\"https://validar.iti.gov.br\" rel=\"noopener\">validar.iti.gov.br</a>.",termos:"Terms of use (item 12)",
+ okT:"Authentic document",okP:"This code was issued by Atalaia System.",dTit:"Document",dEmp:"Company",dEm:"Issued on",dPor:"Issued by",dPag:"Pages (including the verification sheet)",dHash:"Fingerprint (SHA-256)",nT:"Code not found",nP:"There is no document with this code. Check that you typed it correctly (12 letters and numbers).",fmt:"Type the full code: 12 letters and numbers, for example K7QM-3TZA-9WXE.",erT:"Could not verify right now",erP:"Check your connection and try again.",igT:"The file is identical to the one issued",igP:"The fingerprint of the chosen PDF matches the one recorded at issue.",difT:"The file is different from the one issued",difP:"The chosen PDF is not exactly the one that was issued. It may have been changed, or signed later with a digital certificate. For a signed document, confirm the signature at validar.iti.gov.br.",lendo:"Reading the file…",buscando:"Checking…"}};
+const PT={okT:"Documento autêntico",okP:"Este código foi emitido pelo Atalaia System.",dTit:"Documento",dEmp:"Empresa",dEm:"Emitido em",dPor:"Emitido por",dPag:"Páginas (com a folha de verificação)",dHash:"Impressão digital (SHA-256)",nT:"Código não encontrado",nP:"Não existe documento com este código. Confira se digitou certo (12 letras e números).",fmt:"Digite o código completo: 12 letras e números, por exemplo K7QM-3TZA-9WXE.",erT:"Não foi possível conferir agora",erP:"Confira a internet e tente de novo.",igT:"O arquivo é idêntico ao emitido",igP:"A impressão digital do PDF escolhido é igual à registrada na emissão.",difT:"O arquivo é diferente do emitido",difP:"O PDF escolhido não é exatamente o que foi emitido. Ele pode ter sido alterado ou assinado depois com certificado digital. Para documento assinado, confirme a assinatura em validar.iti.gov.br.",lendo:"Lendo o arquivo…",buscando:"Consultando…"};
+const q=new URLSearchParams(location.search);let L=(q.get("lang")||"").slice(0,2);if(!TX[L]){try{L=localStorage.getItem("atalaia_lang")||""}catch(e){}}if(!TX[L])L=/^es/i.test(navigator.language)?"es":/^en/i.test(navigator.language)?"en":"pt";
+try{localStorage.setItem("atalaia_lang",L)}catch(e){}
+document.documentElement.lang={pt:"pt-BR",es:"es",en:"en"}[L];const T=k=>(TX[L][k]||PT[k]||k);
+if(L!="pt")document.querySelectorAll("[data-t]").forEach(el=>{const v=TX[L][el.dataset.t];if(v){if(v.includes("<a "))el.innerHTML=v;else el.textContent=v}});
+document.querySelectorAll(".idi a").forEach(a=>{const c=q.get("c");if(c)a.href+="&c="+encodeURIComponent(c);if(a.dataset.l==L)a.setAttribute("aria-current","true")});
+if(L!="pt")document.title=TX[L].tit+" · Atalaia System";
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const $=s=>document.querySelector(s),inp=$("#c");let ATUAL=null;
+const fmt=v=>{const s=v.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,12);return s.replace(/(.{4})(?=.)/g,"$1-")};
+inp.addEventListener("input",()=>{const p=inp.selectionStart,a=inp.value.length;inp.value=fmt(inp.value);const d=inp.value.length-a;try{inp.setSelectionRange(p+d,p+d)}catch(e){}});
+function caixa(el,cls,t,p,extra){el.innerHTML=`<div class="res ${cls}"><b>${esc(t)}</b>${esc(p)}${extra||""}</div>`}
+async function verificar(cod){const r=$("#r");$("#cArq").hidden=true;ATUAL=null;$("#ra").innerHTML="";
+  if(!/^[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(cod)){caixa(r,"av",T("nT"),T("fmt"));return}
+  r.innerHTML=`<p class="mut">${esc(T("buscando"))}</p>`;
+  try{const x=await fetch(U,{method:"POST",headers:{apikey:K,"Content-Type":"application/json"},body:JSON.stringify({p_codigo:cod})});if(!x.ok)throw new Error(x.status);const j=await x.json(),d=Array.isArray(j)?j[0]:null;
+    if(!d){caixa(r,"er",T("nT"),T("nP"));return}
+    ATUAL=d;const dt=new Date(d.emitido_em).toLocaleString(document.documentElement.lang,{dateStyle:"long",timeStyle:"short"});
+    caixa(r,"ok","✓ "+T("okT"),T("okP"),`<dl><dt>${esc(T("dTit"))}</dt><dd>${esc(d.titulo)}</dd><dt>${esc(T("dEmp"))}</dt><dd>${esc(d.empresa)}</dd><dt>${esc(T("dEm"))}</dt><dd>${esc(dt)}</dd>${d.emissor?`<dt>${esc(T("dPor"))}</dt><dd>${esc(d.emissor)}</dd>`:""}<dt>${esc(T("dPag"))}</dt><dd>${esc(d.paginas)}</dd></dl><p class="hash">${esc(T("dHash"))}: ${esc(d.sha256)}</p>`);
+    $("#cArq").hidden=false}
+  catch(e){caixa(r,"av",T("erT"),T("erP"))}}
+$("#f").addEventListener("submit",e=>{e.preventDefault();const c=fmt(inp.value);inp.value=c;history.replaceState(null,"","?c="+c+(q.get("lang")?"&lang="+L:""));verificar(c)});
+$("#a").addEventListener("change",async e=>{const f=e.target.files[0],ra=$("#ra");if(!f||!ATUAL)return;ra.innerHTML=`<p class="mut">${esc(T("lendo"))}</p>`;
+  try{const h=[...new Uint8Array(await crypto.subtle.digest("SHA-256",await f.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("");
+    if(h==ATUAL.sha256)caixa(ra,"ok","✓ "+T("igT"),T("igP"));else caixa(ra,"er","✗ "+T("difT"),T("difP"),`<p class="hash">SHA-256: ${esc(h)}</p>`)}
+  catch(err){caixa(ra,"av",T("erT"),T("erP"))}e.target.value=""});
+const c0=q.get("c");if(c0){inp.value=fmt(c0);verificar(inp.value)}else inp.focus();
+})();
+</script>
+</body></html>
