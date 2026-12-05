@@ -1,1 +1,1 @@
-{"app": "0.3.55", "gestor": "0.9.75", "matriz": "0.3.41", "novidade": "Trabalho sem internet ampliado: fotos de serviço, cadastro e alteração de bens e baixa de peças ficam guardados no aparelho e sobem sozinhos."}
+{"app": "0.3.56", "gestor": "0.9.76", "matriz": "0.3.42", "novidade": "Segurança reforçada: verificação em duas etapas obrigatória para Gestor e Administrador e saída automática dos painéis após 30 minutos sem uso."}
