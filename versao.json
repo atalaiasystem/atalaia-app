@@ -1,1 +1,1 @@
-{"app": "0.3.56", "gestor": "0.9.76", "matriz": "0.3.42", "novidade": "Segurança reforçada: verificação em duas etapas obrigatória para Gestor e Administrador e saída automática dos painéis após 30 minutos sem uso."}
+{"app": "0.3.58", "gestor": "0.9.78", "matriz": "0.3.42", "novidade": "Água: ronda do poço, da rede e dos filtros com foto, registro da coleta de água e laudos do laboratório. Também: etiqueta NFC do bem."}
