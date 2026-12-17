@@ -1,1 +1,1 @@
-{"app": "0.3.62", "gestor": "0.9.87", "matriz": "0.3.43", "novidade": "Calibração, preventiva e TSE já feitas podem ser informadas no cadastro do bem; serviço registrado cria a programação sozinho e o vencimento segue a validade do certificado; colunas Última realização e Vencimento."}
+{"app": "0.3.62", "gestor": "0.9.88", "matriz": "0.3.43", "novidade": "Serviços feitos juntos: cada um com nº do certificado, data em que foi feito, validade e anexo, um embaixo do outro."}
