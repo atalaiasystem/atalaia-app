@@ -217,7 +217,7 @@ window.atalaiaIdioma=()=>L;window.atalaiaTr=tr;document.body?ini():document.addE
 const CONFIG={
   url:"https://ipwleoawvxmzvofcccjn.supabase.co",
   anonKey:"sb_publishable_Y0vnKk8p0mRjOjOgKmOMFQ_kTNr4a-u",
-  versao:"0.3.62",
+  versao:"0.3.63",
   // Captcha (Cloudflare Turnstile): cole aqui só a CHAVE DO SITE (Site Key, pública).
   // A chave secreta (Secret Key) vai direto no Supabase, nunca aqui.
   turnstileSiteKey:"0x4AAAAAAGMIUUFreGPjKUGi"
@@ -1939,5 +1939,20 @@ const C=window.comprimir;if(typeof C!="function")return;
 window.comprimir=async function(f,...a){try{return await C(f,...a)}catch(e){if(!f||!(await ehHeic(f)))throw e;
   try{toast("Convertendo a foto (formato HEIC)…")}catch(x){}
   try{if(!mod)mod=await import(LIB);const j=await mod.heicTo({blob:f,type:"image/jpeg",quality:.85});return await C(j,...a)}catch(x){mod=null;throw e}}}})();</script>
+<script>(function(){
+const rad=t=>String(t||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").split(/[^a-z0-9]+/).filter(w=>w.length>=4).map(w=>w.slice(0,6));
+const ck0=window.svCkPadrao;window.svCkPadrao=function(b,tp){const r=ck0(b,tp);if(r)return r;try{const L=svChks(tp),R=new Set(rad((b.nome||"")+" "+(b.tipo||"")));
+ let best=null,bs=0;L.forEach(c=>{const k=rad(c.tipo_equipamento).filter(w=>R.has(w)).length+(c.tipo_servico==(tp=="seguranca_eletrica"?"seguranca_eletrica":tp=="calibracao"?"calibracao":"preventiva")?0.5:0);if(k>=1&&k>bs){bs=k;best=c}});if(best)return best.id;const g=tp!="corretiva"&&L.find(c=>/geral/i.test(c.tipo_equipamento));return g?g.id:""}catch(e){return ""}};
+const KEY="atalaia_instr_ultimos";
+const cp0=window.svCompletoHTML;window.svCompletoHTML=function(b,tp){try{if(E.svL&&E.svInIni!==b.id){E.svInIni=b.id;if(!(E.svIn&&E.svIn.length)){let u=[];try{u=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){}const h=hojeISO();E.svIn=(E.svL.anl||[]).filter(a=>u.includes(a.id)&&!(a.validade&&a.validade<h)).map(a=>a.id)}}}catch(e){}return cp0(b,tp)};
+const sv0=window.salvarServico;window.salvarServico=async function(...a){try{const ids=[...document.querySelectorAll("[data-svin]:checked")].map(x=>x.dataset.svin);if(ids.length)localStorage.setItem(KEY,JSON.stringify(ids))}catch(e){}return sv0.apply(this,a)};
+function recolher(){if(E.mt!="servico")return;const ids=["svo","svgar","svgarp","svorc"],els=ids.map(i=>document.getElementById(i)).filter(Boolean);if(!els.length||document.getElementById("svmais"))return;
+ const lab=els.map(e=>e.closest("label")||e).filter((v,i,A)=>A.indexOf(v)==i);const first=lab[0],par=first.parentNode;const d=document.createElement("details");d.id="svmais";d.style.margin="4px 0";
+ const temValor=els.some(e=>e.value&&!/^(0|nao|não|)$/i.test(String(e.value).trim())&&e.tagName!="SELECT");if(temValor)d.open=true;
+ d.innerHTML='<summary style="cursor:pointer;color:var(--muted,#667);font-size:.92rem;padding:6px 0">Mais detalhes (observação, garantia, nº do orçamento)</summary>';par.insertBefore(d,first);
+ lab.forEach(l=>{const row=l.parentNode!==par&&l.parentNode&&l.parentNode.parentNode===par?l.parentNode:l;if(row.parentNode)d.appendChild(row)});
+ [...par.querySelectorAll("p")].forEach(p=>{if(/Código de Defesa do Consumidor/.test(p.textContent))d.appendChild(p)})}
+const r0=window.render;window.render=function(...a){const x=r0.apply(this,a);try{recolher()}catch(e){}return x};
+})();</script>
 </body>
 </html>
