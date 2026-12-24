@@ -1,1 +1,1 @@
-{"app": "0.3.63", "gestor": "0.9.99", "matriz": "0.3.43", "novidade": "Assinatura eletrônica: confirme o código do aplicativo autenticador e os PDFs saem assinados em todas as páginas, com conferência pelo QR."}
+{"app": "0.3.63", "gestor": "0.9.100", "matriz": "0.3.43", "novidade": "Credenciais profissionais no perfil: registro em conselho, certificações com validade e anexo. A assinatura eletrônica usa o registro do perfil."}
